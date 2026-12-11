@@ -1,6 +1,6 @@
 import { Alert, Linking, Platform } from 'react-native';
 import { Camera } from 'expo-camera';
-import * as MediaLibrary from 'expo-media-library';
+import * as MediaLibrary from 'expo-media-library/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import { uiTexts } from '@/constants/uiTexts';
 

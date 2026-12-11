@@ -1,4 +1,4 @@
-import * as MediaLibrary from 'expo-media-library';
+import * as MediaLibrary from 'expo-media-library/legacy';
 import * as Sharing from 'expo-sharing';
 import { Alert, Platform } from 'react-native';
 import {
@@ -21,8 +21,8 @@ import { maybeShowInterstitial } from '@/utils/ads';
 const QUICKSCAN_ALBUM = 'QuickScan';
 
 /**
- * PDF → app documents only (never MediaLibrary).
- * Page images → Gallery album when saveLocation === 'gallery'.
+ * PDF â†’ app documents only (never MediaLibrary).
+ * Page images â†’ Gallery album when saveLocation === 'gallery'.
  */
 export async function finalizeScanDocument(
   pageUris: string[],
@@ -162,7 +162,7 @@ export async function shareFile(uri: string): Promise<void> {
   });
 }
 
-/** Android Storage Access Framework — copy PDF to user-chosen folder */
+/** Android Storage Access Framework â€” copy PDF to user-chosen folder */
 export async function exportPdfViaSaf(
   pdfUri: string,
   fileName: string,
