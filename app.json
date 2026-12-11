@@ -1,0 +1,92 @@
+{
+  "expo": {
+    "name": "QuickScan",
+    "slug": "quickscan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "quickscan",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quickscan.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "QuickScan potrzebuje aparatu do skanowania dokumentów.",
+        "NSPhotoLibraryUsageDescription": "QuickScan zapisuje zeskanowane dokumenty w galerii zdjęć.",
+        "NSPhotoLibraryAddUsageDescription": "QuickScan zapisuje zeskanowane dokumenty w galerii zdjęć."
+      }
+    },
+    "android": {
+      "package": "com.quickscan.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-dev-client",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F766E",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "QuickScan potrzebuje aparatu do skanowania dokumentów.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "QuickScan potrzebuje dostępu do galerii, aby zapisywać zdjęcia stron.",
+          "savePhotosPermission": "QuickScan zapisuje zeskanowane zdjęcia w albumie QuickScan.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "expo-sharing",
+      "expo-document-picker",
+      "expo-image-picker",
+      [
+        "react-native-document-scanner-plugin",
+        {
+          "cameraPermission": "QuickScan potrzebuje aparatu do skanowania dokumentów."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
