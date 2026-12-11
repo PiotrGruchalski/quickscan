@@ -19,7 +19,7 @@ import {
 } from '@/utils/saveDocument';
 import type { SaveLocation } from '@/types';
 import { colors } from '@/constants/colors';
-import { uiTexts } from '@/constants/uiTexts';
+import { localeTag, uiTexts } from '@/i18n';
 
 export default function HistoryScreen() {
   const {
@@ -38,7 +38,7 @@ export default function HistoryScreen() {
   );
 
   const confirmDelete = (id: string, title: string) => {
-    Alert.alert(uiTexts.deleteDocumentTitle, `Usunąć „${title}”?`, [
+    Alert.alert(uiTexts.deleteDocumentTitle, uiTexts.deleteDocumentConfirm(title), [
       { text: uiTexts.cancel, style: 'cancel' },
       {
         text: uiTexts.delete,
@@ -108,13 +108,8 @@ export default function HistoryScreen() {
                   {item.title}
                 </Text>
                 <Text style={styles.sub}>
-                  {item.pageCount}{' '}
-                  {item.pageCount === 1
-                    ? 'strona'
-                    : item.pageCount < 5
-                      ? 'strony'
-                      : 'stron'}{' '}
-                  · {new Date(item.createdAt).toLocaleString('pl-PL')}
+                  {uiTexts.pageCount(item.pageCount)} ·{' '}
+                  {new Date(item.createdAt).toLocaleString(localeTag)}
                 </Text>
                 <View style={styles.actions}>
                   <ActionButton

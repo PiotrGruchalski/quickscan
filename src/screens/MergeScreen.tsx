@@ -42,7 +42,7 @@ export default function MergeScreen() {
     const mapped: MergeItem[] = result.assets.map((a, i) => ({
       id: `img-${Date.now()}-${i}`,
       uri: a.uri,
-      name: a.fileName ?? `zdjęcie-${i + 1}.jpg`,
+      name: a.fileName ?? uiTexts.photoFallbackName(i + 1),
       mimeType: a.mimeType,
       kind: 'image',
     }));
@@ -98,7 +98,7 @@ export default function MergeScreen() {
         router.replace('/documents');
       }
     } catch (e) {
-      const message = e instanceof Error ? e.message : 'Nieznany błąd';
+      const message = e instanceof Error ? e.message : uiTexts.unknownError;
       Alert.alert(uiTexts.mergeErrorTitle, message);
     } finally {
       setBusy(false);

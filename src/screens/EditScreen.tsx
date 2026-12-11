@@ -103,7 +103,7 @@ export default function EditScreen() {
         ],
       );
     } catch (e) {
-      const message = e instanceof Error ? e.message : 'Błąd edycji';
+      const message = e instanceof Error ? e.message : uiTexts.editFailed;
       Alert.alert(uiTexts.editErrorTitle, message);
     } finally {
       setBusy(false);

@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import {
+  Alert,
   FlatList,
   Image,
   Pressable,
@@ -14,6 +15,7 @@ import { BannerAdView } from '@/components/BannerAdView';
 import { useDocuments } from '@/hooks/useDocuments';
 import { colors } from '@/constants/colors';
 import { uiTexts } from '@/constants/uiTexts';
+import { openPrivacyOptions } from '@/utils/ads';
 
 export default function HomeScreen() {
   const { documents, refresh } = useDocuments();
@@ -24,14 +26,42 @@ export default function HomeScreen() {
     }, [refresh]),
   );
 
+  const onPrivacy = useCallback(() => {
+    void (async () => {
+      const result = await openPrivacyOptions();
+      if (result === 'local') {
+        Alert.alert(uiTexts.privacy, uiTexts.privacyLocalMessage, [
+          { text: uiTexts.ok },
+        ]);
+      } else if (result === 'error') {
+        Alert.alert(uiTexts.privacy, uiTexts.privacyFormError, [
+          { text: uiTexts.ok },
+        ]);
+      }
+    })();
+  }, []);
+
   const recent = documents.slice(0, 5);
 
   return (
     <SafeAreaView style={styles.safe} edges={['left', 'right']}>
       <View style={styles.content}>
         <View style={styles.hero}>
-          <Text style={styles.brand}>{uiTexts.brand}</Text>
-          <Text style={styles.tagline}>{uiTexts.tagline}</Text>
+          <View style={styles.heroTop}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.brand}>{uiTexts.brand}</Text>
+              <Text style={styles.tagline}>{uiTexts.tagline}</Text>
+            </View>
+            <Pressable
+              onPress={onPrivacy}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel={uiTexts.privacy}
+              style={styles.privacyBtn}
+            >
+              <Text style={styles.privacyText}>{uiTexts.privacy}</Text>
+            </Pressable>
+          </View>
           <Text style={styles.sub}>{uiTexts.homeSubtitle}</Text>
         </View>
 
@@ -104,6 +134,21 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   hero: { marginBottom: 28, paddingTop: 12 },
+  heroTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+  },
+  privacyBtn: {
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+  },
+  privacyText: {
+    fontFamily: 'DMSans_500Medium',
+    fontSize: 13,
+    color: colors.textMuted,
+    textDecorationLine: 'underline',
+  },
   brand: {
     fontFamily: 'DMSans_700Bold',
     fontSize: 36,

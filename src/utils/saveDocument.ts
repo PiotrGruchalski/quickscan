@@ -7,7 +7,7 @@ import {
   readAsStringAsync,
   writeAsStringAsync,
 } from 'expo-file-system/legacy';
-import { uiTexts } from '@/constants/uiTexts';
+import { localeTag, uiTexts } from '@/i18n';
 import type { SaveLocation, StoredDocument } from '@/types';
 import { createPdfFromImages, copyThumbnail } from '@/utils/pdf';
 import {
@@ -32,7 +32,9 @@ export async function finalizeScanDocument(
   try {
     const settings = await loadSettings();
     const id = `doc-${Date.now()}`;
-    const title = `Dokument ${new Date().toLocaleString('pl-PL')}`;
+    const title = uiTexts.documentTitle(
+      new Date().toLocaleString(localeTag),
+    );
     const pdfUri = await createPdfFromImages(pageUris, `${id}.pdf`);
     const thumbnailUri = await copyThumbnail(pageUris[0], id);
 
@@ -81,11 +83,8 @@ export async function finalizeScanDocument(
 
     return doc;
   } catch (e) {
-    const message = e instanceof Error ? e.message : 'Nieznany błąd';
-    Alert.alert(
-      uiTexts.saveErrorTitle,
-      `Nie udało się zapisać dokumentu.\n${message}`,
-    );
+    const message = e instanceof Error ? e.message : uiTexts.unknownError;
+    Alert.alert(uiTexts.saveErrorTitle, uiTexts.saveFailed(message));
     return null;
   }
 }
@@ -96,7 +95,9 @@ export async function saveMergedPdf(
 ): Promise<StoredDocument | null> {
   try {
     const id = `merge-${Date.now()}`;
-    const title = `Scalony ${new Date().toLocaleString('pl-PL')}`;
+    const title = uiTexts.mergedTitleNamed(
+      new Date().toLocaleString(localeTag),
+    );
     const doc: StoredDocument = {
       id,
       title,
@@ -125,11 +126,8 @@ export async function saveMergedPdf(
     ]);
     return doc;
   } catch (e) {
-    const message = e instanceof Error ? e.message : 'Nieznany błąd';
-    Alert.alert(
-      uiTexts.mergeErrorTitle,
-      `Nie udało się scalić plików.\n${message}`,
-    );
+    const message = e instanceof Error ? e.message : uiTexts.unknownError;
+    Alert.alert(uiTexts.mergeErrorTitle, uiTexts.mergeFailed(message));
     return null;
   }
 }

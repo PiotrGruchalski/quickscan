@@ -181,3 +181,28 @@ export function isAdsNativeAvailable(): boolean {
 export function areAdsAllowed(): boolean {
   return ADS_ENABLED && canRequestAds && initialized;
 }
+
+export type PrivacyActionResult = 'form' | 'local' | 'error';
+
+/**
+ * Privacy entry point: UMP privacy options form when required,
+ * otherwise caller shows a short “processed locally” message.
+ */
+export async function openPrivacyOptions(): Promise<PrivacyActionResult> {
+  if (!ADS_ENABLED) return 'local';
+  const ads = getAds();
+  if (!ads) return 'local';
+  try {
+    const info = await ads.AdsConsent.getConsentInfo();
+    const required =
+      info.privacyOptionsRequirementStatus ===
+      ads.AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
+    if (required) {
+      await ads.AdsConsent.showPrivacyOptionsForm();
+      return 'form';
+    }
+    return 'local';
+  } catch {
+    return 'error';
+  }
+}

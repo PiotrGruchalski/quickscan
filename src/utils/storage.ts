@@ -6,6 +6,7 @@ import {
   deleteAsync,
 } from 'expo-file-system/legacy';
 import { DOCUMENTS_KEY, DOCS_DIR_NAME, SETTINGS_KEY } from '@/constants/storage';
+import { uiTexts } from '@/i18n';
 import type { AppSettings, StoredDocument } from '@/types';
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -16,7 +17,7 @@ const DEFAULT_SETTINGS: AppSettings = {
 export function getDocsRoot(): string {
   const base = documentDirectory;
   if (!base) {
-    throw new Error('Brak katalogu dokumentów aplikacji.');
+    throw new Error(uiTexts.docsDirMissing);
   }
   return `${base}${DOCS_DIR_NAME}/`;
 }

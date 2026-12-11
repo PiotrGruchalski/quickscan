@@ -12,6 +12,7 @@ import {
 } from '@expo-google-fonts/dm-sans';
 import * as SplashScreen from 'expo-splash-screen';
 import { colors } from '@/constants/colors';
+import { uiTexts } from '@/i18n';
 import { initAds } from '@/utils/ads';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -48,14 +49,14 @@ export default function RootLayout() {
           headerShadowVisible: false,
         }}
       >
-        <Stack.Screen name="index" options={{ title: 'QuickScan' }} />
-        <Stack.Screen name="scan" options={{ title: 'Skanuj' }} />
-        <Stack.Screen name="edit" options={{ title: 'Edycja strony' }} />
+        <Stack.Screen name="index" options={{ title: uiTexts.screenHome }} />
+        <Stack.Screen name="scan" options={{ title: uiTexts.screenScan }} />
+        <Stack.Screen name="edit" options={{ title: uiTexts.screenEdit }} />
         <Stack.Screen
           name="documents"
-          options={{ title: 'Zeskanowane dokumenty' }}
+          options={{ title: uiTexts.screenDocuments }}
         />
-        <Stack.Screen name="merge" options={{ title: 'Scal pliki' }} />
+        <Stack.Screen name="merge" options={{ title: uiTexts.screenMerge }} />
       </Stack>
     </GestureHandlerRootView>
   );
