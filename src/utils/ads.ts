@@ -1,7 +1,7 @@
 import {
   INTERSTITIAL_EVERY_N_SAVES,
   interstitialAdUnitId,
-} from '@/constants/ads';
+} from '@/config/adsConfig';
 
 type AdsModule = typeof import('react-native-google-mobile-ads');
 
@@ -38,7 +38,10 @@ export async function initAds(): Promise<void> {
 
 export function preloadInterstitial(): void {
   const ads = getAds();
-  if (!ads) return;
+  if (!ads || !interstitialAdUnitId) {
+    interstitial = null;
+    return;
+  }
   try {
     interstitial = ads.InterstitialAd.createForAdRequest(interstitialAdUnitId, {
       requestNonPersonalizedAdsOnly: true,
@@ -54,6 +57,7 @@ export function preloadInterstitial(): void {
  * Ad failures never throw / never block UX.
  */
 export async function maybeShowInterstitial(saveCount: number): Promise<void> {
+  if (!interstitialAdUnitId) return;
   if (saveCount % INTERSTITIAL_EVERY_N_SAVES !== 0) {
     return;
   }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
-import { bannerAdUnitId } from '@/constants/ads';
+import { bannerAdUnitId } from '@/config/adsConfig';
 import { colors } from '@/constants/colors';
 import { uiTexts } from '@/constants/uiTexts';
 import { isAdsNativeAvailable } from '@/utils/ads';
@@ -16,7 +16,7 @@ export function BannerAdView() {
   const [size, setSize] = useState<BannerAdSizeValue | null>(null);
 
   useEffect(() => {
-    if (!isAdsNativeAvailable()) return;
+    if (!bannerAdUnitId || !isAdsNativeAvailable()) return;
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const ads =
@@ -29,7 +29,7 @@ export function BannerAdView() {
     }
   }, []);
 
-  if (!ready || !Banner || !size) {
+  if (!bannerAdUnitId || !ready || !Banner || !size) {
     return (
       <View style={styles.placeholder}>
         <Text style={styles.placeholderText}>
