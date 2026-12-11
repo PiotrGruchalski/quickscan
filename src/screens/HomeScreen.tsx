@@ -27,7 +27,7 @@ export default function HomeScreen() {
   const recent = documents.slice(0, 5);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={styles.safe} edges={['left', 'right']}>
       <View style={styles.content}>
         <View style={styles.hero}>
           <Text style={styles.brand}>{uiTexts.brand}</Text>
@@ -97,7 +97,12 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  content: { flex: 1, paddingHorizontal: 20, paddingTop: 8 },
+  content: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 20,
+  },
   hero: { marginBottom: 28, paddingTop: 12 },
   brand: {
     fontFamily: 'DMSans_700Bold',
