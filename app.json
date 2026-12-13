@@ -17,7 +17,7 @@
       }
     },
     "android": {
-      "package": "com.quickscan.app",
+      "package": "com.piotrgruchalski.quickscan",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#0F766E",
